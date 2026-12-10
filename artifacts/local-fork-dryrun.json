@@ -1,0 +1,75 @@
+{
+  "project": "AevumX402 Gate",
+  "mode": "local-anvil-dryrun",
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "rpcUrl": "http://127.0.0.1 (Local Anvil Chain 44005 Dry-Run)",
+  "explorerUrl": null,
+  "tokenAddress": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "gateAddress": "0x633d405ddeab74e56dba7efafdfc4492d2c8f179",
+  "payerAddress": "0x4d0d82Edc98d392FdBd397A3599D20533Ab088AF",
+  "agentAddress": "0xaEfA3eA7F481Bd9Dd161082DC4158A237d48155A",
+  "merchantAddress": "0x1084D1C0585335CC7816b855D9881a6E5119b54d",
+  "policyId": "0x5f3f41049feeebc736daef6bea40557c2828c669f57f3100bd2f895fdcc8508c",
+  "executedAt": "2026-12-08T20:24:06.584Z",
+  "steps": [
+    {
+      "id": "create-policy",
+      "label": "Create Scoped Agent Policy (1.00/call, 2.00 cap)",
+      "status": "SUCCESS",
+      "txHash": "0x060237b78803a5db6416aee73325ebba9cb10b392f2606eb75dfc31c5865971a",
+      "explorerUrl": null,
+      "localOnly": true,
+      "policyId": "0x5f3f41049feeebc736daef6bea40557c2828c669f57f3100bd2f895fdcc8508c"
+    },
+    {
+      "id": "x402-settle-and-unlock",
+      "label": "HTTP 402 -> Settle 0.25 tUSD8 (settleX402WithAuthorization (EIP-3009)) -> HTTP 200",
+      "status": "SUCCESS",
+      "txHash": "0x7c00658738096c274317705241cf7dae1f920ce5bbf699246c55081d75b907d4",
+      "explorerUrl": null,
+      "localOnly": true,
+      "requestId": "0x8a1580c99435476173d49ff6ffe2c8e5d8ef29ef0e1f5f39920cb8e52ab6c799",
+      "challengeToken": "eyJ2IjoxLCJyZXF1ZXN0SWQiOiIweDhhMTU4MGM5OTQzNTQ3NjE3M2Q0OWZmNmZmZTJjOGU1ZDhlZjI5ZWYwZTFmNWYzOTkyMGNiOGU1MmFiNmM3OTkiLCJyZXNvdXJjZUhhc2giOiIwOGMyZDExNGE1YWFkYWNjNzEwZWM2N2Y5ZjJjYzQzOTFhOWU4YmM0ZDlhYTNjODE3NjI0NmMzZTRjMDQ3YjMzIiwicGFpciI6IlFEQVktVVNEIiwiYW1vdW50IjoiMjUwMDAwIiwiZ2F0ZSI6IjB4NjMzZDQwNWRkZWFiNzRlNTZkYmE3ZWZhZmRmYzQ0OTJkMmM4ZjE3OSIsIm1lcmNoYW50IjoiMHgxMDg0RDFDMDU4NTMzNUNDNzgxNmI4NTVEOTg4MWE2RTUxMTliNTRkIiwiaXNzdWVkQXQiOjE3OTY3NjE0NDUsImV4cGlyZXNBdCI6MTc5Njc2MTU2NX0.mcug9sye9GmC7FNURclhF6y0zCM4jLV_rRSm_AJrPhw",
+      "http402Challenge": true,
+      "http200Unlocked": true,
+      "concurrentRaceBlocked": [
+        200,
+        409
+      ],
+      "duplicateProofBlockedHttp409": true,
+      "tamperedHmacBlockedHttp401": true,
+      "gateRetainedBalance": "0",
+      "signalRegime": "ACCUMULATION"
+    },
+    {
+      "id": "adversarial-overcap",
+      "label": "Adversarial Over-Cap Attempt (1.50 tUSD8 > 1.00 maxPerCall)",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PerCallLimitExceeded",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0x0ad2f958"
+    },
+    {
+      "id": "adversarial-replay",
+      "label": "Adversarial Request Replay Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "RequestAlreadySettled",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0x4075631c"
+    },
+    {
+      "id": "kill-switch-revoke",
+      "label": "1-Tx Emergency Kill-Switch (revokePolicy)",
+      "status": "SUCCESS",
+      "txHash": "0xbd248b1580fc69e7c9d4b4f85c2edcb571eb34b21a745345013454feb3299682",
+      "explorerUrl": null,
+      "localOnly": true
+    },
+    {
+      "id": "adversarial-post-revoke",
+      "label": "Adversarial Post-Revoke Settlement Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PolicyRevoked",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0xd45436e8"
+    }
+  ]
+}

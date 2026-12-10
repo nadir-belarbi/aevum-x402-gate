@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aevum-x402-gate
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AEVUM_CHAIN_ID
+        value: "44005"
+      - key: AEVUM_RPC_URL
+        value: https://rpc-test.qday.info
+      - key: AEVUM_EXPLORER_URL
+        value: https://explorer-test.qday.info
+      - key: TUSD8_ADDRESS
+        value: "0x456569838f1d43009A91ebA4263147Afd7233483"
+      - key: GATE_ADDRESS
+        value: "0x4b1feb6336b515d574697afb97533d4ada37ff7a"
+      - key: MERCHANT_ADDRESS
+        value: "0x3a4186184d48b04c5529455D3CE946613329b6C5"

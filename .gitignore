@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.key
+broadcast/
+cache/
+out/
+lib/
+contracts/lib/
+node_modules/
+dist/
+coverage/
+data/
+JUDGE_HANDOFF*.md
+JUDGE_AUDIT_REPORT.md
+VERIFICATION_PROTOCOL.md
+.DS_Store

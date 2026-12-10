@@ -1,0 +1,9 @@
+{
+  "chainId": 44005,
+  "rpcUrl": "https://rpc-test.qday.info",
+  "explorerUrl": "https://explorer-test.qday.info",
+  "tokenAddress": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "gateAddress": "0x4b1feb6336b515d574697afb97533d4ada37ff7a",
+  "merchantAddress": "0x3a4186184d48b04c5529455D3CE946613329b6C5",
+  "deployTxHash": "0xa379d34e401efa4f59d90562ea211f6d87c032f5dc2f8a5ed12d2d374aaeebaf"
+}

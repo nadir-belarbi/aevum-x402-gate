@@ -1,0 +1,74 @@
+{
+  "project": "AevumX402 Gate",
+  "mode": "live-testnet",
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "rpcUrl": "https://rpc-test.qday.info",
+  "explorerUrl": "https://explorer-test.qday.info",
+  "tokenAddress": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "gateAddress": "0x4b1feb6336b515d574697afb97533d4ada37ff7a",
+  "payerAddress": "0x3a4186184d48b04c5529455D3CE946613329b6C5",
+  "agentAddress": "0x3a4186184d48b04c5529455D3CE946613329b6C5",
+  "merchantAddress": "0x3a4186184d48b04c5529455D3CE946613329b6C5",
+  "policyId": "0x2c5ea5b451e14b2d81ecd4fe62e5244610685e9e2f4eca9aa9524c9a67a91b16",
+  "executedAt": "2026-12-10T22:32:01.768Z",
+  "steps": [
+    {
+      "id": "create-policy",
+      "label": "Create Scoped Agent Policy (1.00/call, 2.00 cap)",
+      "status": "SUCCESS",
+      "txHash": "0xff2277d7bdea268f6cd43c94ee0fb07c2741bf9cf15f463fcaed780cae8515d7",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0xff2277d7bdea268f6cd43c94ee0fb07c2741bf9cf15f463fcaed780cae8515d7",
+      "localOnly": false,
+      "policyId": "0x2c5ea5b451e14b2d81ecd4fe62e5244610685e9e2f4eca9aa9524c9a67a91b16"
+    },
+    {
+      "id": "x402-settle-and-unlock",
+      "label": "HTTP 402 -> Settle 0.25 tUSD8 (settleX402WithAuthorization (EIP-3009)) -> HTTP 200",
+      "status": "SUCCESS",
+      "txHash": "0xefa44c3d72d6195799bc3d482d5a23f6b83758c96c72bde9347d4be5eae6ce7c",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0xefa44c3d72d6195799bc3d482d5a23f6b83758c96c72bde9347d4be5eae6ce7c",
+      "localOnly": false,
+      "requestId": "0x9a15b403e359060215d5018995a2f77d9d6f8d65b211d5a788adf489dc907941",
+      "http402Challenge": true,
+      "http200Unlocked": true,
+      "concurrentRaceBlocked": [
+        200,
+        409
+      ],
+      "duplicateProofBlockedHttp409": true,
+      "tamperedHmacBlockedHttp401": true,
+      "gateRetainedBalance": "0",
+      "signalRegime": "ACCUMULATION"
+    },
+    {
+      "id": "adversarial-overcap",
+      "label": "Adversarial Over-Cap Attempt (1.50 tUSD8 > 1.00 maxPerCall)",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PerCallLimitExceeded",
+      "detail": "Verified on-chain revert selector 0x0ad2f958 -> PerCallLimitExceeded(1500000, 1000000)"
+    },
+    {
+      "id": "adversarial-replay",
+      "label": "Adversarial Request Replay Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "RequestAlreadySettled",
+      "detail": "Verified on-chain revert selector 0x4075631c -> RequestAlreadySettled(policyId, requestId)"
+    },
+    {
+      "id": "kill-switch-revoke",
+      "label": "1-Tx Emergency Kill-Switch (revokePolicy)",
+      "status": "SUCCESS",
+      "txHash": "0x96929c86a732e305319657046bfd51c2e201f0d98b84c4e5e542d49bdf6cf5d2",
+      "explorerUrl": "https://explorer-test.qday.info/tx/0x96929c86a732e305319657046bfd51c2e201f0d98b84c4e5e542d49bdf6cf5d2",
+      "localOnly": false
+    },
+    {
+      "id": "adversarial-post-revoke",
+      "label": "Adversarial Post-Revoke Settlement Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PolicyRevoked",
+      "detail": "Verified on-chain revert selector 0xd45436e8 -> PolicyRevoked(policyId)"
+    }
+  ]
+}

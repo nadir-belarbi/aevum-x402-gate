@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+input:user-invalid {
+  border-color: rgb(239 68 68 / 0.85);
+}

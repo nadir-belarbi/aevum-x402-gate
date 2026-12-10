@@ -1,0 +1,33 @@
+{
+  "name": "aevum-x402-gate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nadir-belarbi/aevum-x402-gate"
+  },
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev:server": "node server/index.mjs",
+    "dev:web": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "build:web": "npm run build --workspace=web",
+    "deploy:live": "node scripts/deploy.mjs",
+    "demo:live": "node scripts/demo.mjs",
+    "verify:contract": "node scripts/verify-contract.mjs",
+    "check:token": "node scripts/live-readonly-check.mjs",
+    "check-leaks": "node scripts/check-leaks.mjs",
+    "ship:live": "node scripts/deploy.mjs && node scripts/demo.mjs && node scripts/verify-contract.mjs && node scripts/check-leaks.mjs",
+    "verify": "node scripts/check-leaks.mjs && node --check server/index.mjs && npm run build"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "viem": "^2.21.54"
+  }
+}

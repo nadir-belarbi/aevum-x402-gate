@@ -1,0 +1,81 @@
+{
+  "project": "AevumX402 Gate",
+  "mode": "local-anvil-dryrun",
+  "network": "QDay Aevum Testnet",
+  "chainId": 44005,
+  "rpcUrl": "http://127.0.0.1 (Local Anvil Chain 44005 Dry-Run)",
+  "explorerUrl": null,
+  "tokenAddress": "0x5f45a879b2d2b712cb988204848b37353e757e01",
+  "gateAddress": "0x7e1299ff528cb39670c11157b0b396e812383fa0",
+  "payerAddress": "0x116ce72D34A902299F334A8b188344927138a7Bb",
+  "agentAddress": "0x831C4dcbD54b94a9c50715660227A0e1c3895e8D",
+  "merchantAddress": "0xab70460EC22167B9B471A032e950237A852F0fBa",
+  "policyId": "0x550646c473fc513d8e0b85b6ba446edf31ba2b60fdd45be1e7b132bc789a9d45",
+  "executedAt": "2026-12-07T21:14:26.917Z",
+  "steps": [
+    {
+      "id": "create-policy",
+      "label": "Create Scoped Agent Policy (1.00/call, 2.00 cap)",
+      "status": "SUCCESS",
+      "txHash": "0x56fc29fc602764c367684139eb7c65629e65769194fef09969babe8192063230",
+      "explorerUrl": null,
+      "localOnly": true,
+      "policyId": "0x550646c473fc513d8e0b85b6ba446edf31ba2b60fdd45be1e7b132bc789a9d45"
+    },
+    {
+      "id": "x402-settle-and-unlock",
+      "label": "HTTP 402 -> Settle 0.25 tUSD8 (settleX402WithAuthorization (EIP-3009)) -> HTTP 200",
+      "status": "SUCCESS",
+      "txHash": "0x5f1bac6eaacabb02250fd98d3e29c2cbaf79aad534733c7eb156d439d9bc464b",
+      "explorerUrl": null,
+      "localOnly": true,
+      "requestId": "0x0fbcbc9c81f5cd5159762bf2869e2c739ad8611e197b35dc802a1375d992e0ea",
+      "http402Challenge": true,
+      "http200Unlocked": true,
+      "concurrentRaceBlocked": [
+        200,
+        409
+      ],
+      "duplicateProofBlockedHttp409": true,
+      "tamperedHmacBlockedHttp401": true,
+      "gateRetainedBalance": "0",
+      "signalRegime": "ACCUMULATION"
+    },
+    {
+      "id": "adversarial-overcap",
+      "label": "Adversarial Over-Cap Attempt (1.50 tUSD8 > 1.00 maxPerCall)",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PerCallLimitExceeded",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0x0ad2f958"
+    },
+    {
+      "id": "adversarial-replay",
+      "label": "Adversarial Request Replay Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "RequestAlreadySettled",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0x4075631c"
+    },
+    {
+      "id": "kill-switch-revoke",
+      "label": "1-Tx Emergency Kill-Switch (revokePolicy)",
+      "status": "SUCCESS",
+      "txHash": "0x4467d09c478a5e8094640cbc8baf6ecf03d6587e85097be4d39103173906eabb",
+      "explorerUrl": null,
+      "localOnly": true
+    },
+    {
+      "id": "adversarial-post-revoke",
+      "label": "Adversarial Post-Revoke Settlement Attempt",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "PolicyRevoked",
+      "detail": "The contract function \"settleX402WithAllowance\" reverted with the following signature:\n0xd45436e8"
+    },
+    {
+      "id": "adversarial-server-restart-replay",
+      "label": "Post-Restart Express Replay & Fail-Closed Zero-Gate Checks (4/4 Blocked)",
+      "status": "REVERTED_AS_EXPECTED",
+      "expectedError": "HTTP 409 / HTTP 401 / HTTP 402 / HTTP 503",
+      "detail": "Same-secret restart=409 (TX_HASH_ALREADY_CONSUMED); Cold-start rotated HMAC=401 (INVALID_CHALLENGE_SIGNATURE); Fresh-challenge old-tx=402 (EVENT_MISMATCH); Zero-gate fail-closed=503 (GATE_NOT_CONFIGURED)"
+    }
+  ]
+}
