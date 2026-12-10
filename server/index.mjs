@@ -186,7 +186,7 @@ export function createX402App(overrides = {}) {
   const aevumChain = defineChain({
     id: REQUIRED_CHAIN_ID,
     name: 'QDay Aevum Testnet',
-    nativeCurrency: { name: 'QDAY', symbol: 'QDAY', decimals: 18 },
+    nativeCurrency: { name: 'QDay Testnet', symbol: 'tQDAY', decimals: 18 },
     rpcUrls: { default: { http: [rpcUrl] } },
     blockExplorers: { default: { name: 'Aevum Explorer', url: explorerUrl } }
   });

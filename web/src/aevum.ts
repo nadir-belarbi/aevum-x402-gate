@@ -37,6 +37,7 @@ export const AEVUM_X402_GATE_ABI = parseAbi([
   'function computeAuthNonce(bytes32 policyId, bytes32 requestId, address merchant, uint128 amount, uint64 expiresAt) external view returns (bytes32)',
   'function settleX402WithAuthorization(bytes32 policyId, bytes32 requestId, address merchant, uint128 amount, uint256 validAfter, uint256 validBefore, bytes32 authNonce, uint8 v, bytes32 r, bytes32 s) external',
   'function settleX402WithAllowance(bytes32 policyId, bytes32 requestId, address merchant, uint128 amount) external',
+  'function getPolicy(bytes32 policyId) external view returns ((address payer, address authorizedAgent, address allowedMerchant, uint128 maxPerCall, uint128 totalBudgetCap, uint128 spentAmount, uint64 expiresAt, bool revoked))',
   'function getRemainingBudget(bytes32 policyId) external view returns (uint128)',
   'function isRequestSettled(bytes32 policyId, bytes32 requestId) external view returns (bool)',
   'event PolicyCreated(bytes32 indexed policyId, address indexed payer, address indexed authorizedAgent, address allowedMerchant, uint128 maxPerCall, uint128 totalBudgetCap, uint64 expiresAt)',

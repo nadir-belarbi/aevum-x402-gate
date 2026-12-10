@@ -3,9 +3,21 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: #F5F3EE;
+  color: #111110;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
 }
 
 input:user-invalid {
-  border-color: rgb(239 68 68 / 0.85);
+  border-color: #D92D20;
 }
