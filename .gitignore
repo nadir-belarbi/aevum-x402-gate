@@ -16,3 +16,9 @@ JUDGE_AUDIT_REPORT.md
 VERIFICATION_PROTOCOL.md
 AEVUM.txt
 .DS_Store
+demo-media/
+*.mp4
+*.mkv
+*.mov
+*.m4a
+*.wav

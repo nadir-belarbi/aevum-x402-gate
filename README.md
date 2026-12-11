@@ -4,8 +4,8 @@
 
 > **Testnet Only — `tUSD8` has no real value.** All contracts, proofs, and transactions run exclusively on **QDay Aevum Testnet (Chain ID `44005`)**.
 
-- **Live Deployment URL:** `<PASTE_RENDER_LIVE_URL_HERE>`
-- **Deployed `AevumX402Gate` Contract:** `<PASTE_GATE_CONTRACT_ADDRESS_HERE>` (`https://explorer-test.qday.info/address/<PASTE_GATE_CONTRACT_ADDRESS_HERE>`)
+- **Live Deployment URL:** `https://aevum-x402-gate.onrender.com`
+- **Deployed `AevumX402Gate` Contract:** [`0x4b1feb6336b515d574697afb97533d4ada37ff7a`](https://explorer-test.qday.info/address/0x4b1feb6336b515d574697afb97533d4ada37ff7a#code) (**Blockscout Verified**)
 - **Network:** QDay Aevum Testnet — Chain ID `44005` (`0xABE5`)
 - **RPC:** `https://rpc-test.qday.info`
 - **Explorer:** `https://explorer-test.qday.info`
@@ -18,13 +18,13 @@
   - 1-Tx Emergency Kill-Switch (`revokePolicy`): [`0x96929c86a732...df6cf5d2`](https://explorer-test.qday.info/tx/0x96929c86a732e305319657046bfd51c2e201f0d98b84c4e5e542d49bdf6cf5d2)
 - **License:** MIT (`https://github.com/nadir-belarbi/aevum-x402-gate`)
 
-### Live Chain `44005` Explorer Transaction Links (Fill After `npm run ship:live`)
+### Live Chain `44005` Explorer Transaction Links
 | Step | QDay Aevum Explorer Link |
 |---|---|
-| Contract Deploy (`AevumX402Gate`) | `<PASTE_DEPLOY_TX_EXPLORER_URL>` |
-| Create Scoped Agent Policy | `<PASTE_CREATE_POLICY_TX_EXPLORER_URL>` |
-| Valid `tUSD8` Payment Settlement | `<PASTE_SETTLE_TX_EXPLORER_URL>` |
-| 1-Tx Emergency Kill-Switch (`revokePolicy`) | `<PASTE_REVOKE_TX_EXPLORER_URL>` |
+| Contract Deploy (`AevumX402Gate`) | `https://explorer-test.qday.info/tx/0xa379d34e401efa4f59d90562ea211f6d87c032f5dc2f8a5ed12d2d374aaeebaf` |
+| Create Scoped Agent Policy | `https://explorer-test.qday.info/tx/0xff2277d7bdea268f6cd43c94ee0fb07c2741bf9cf15f463fcaed780cae8515d7` |
+| Valid `tUSD8` Payment Settlement | `https://explorer-test.qday.info/tx/0xefa44c3d72d6195799bc3d482d5a23f6b83758c96c72bde9347d4be5eae6ce7c` |
+| 1-Tx Emergency Kill-Switch (`revokePolicy`) | `https://explorer-test.qday.info/tx/0x96929c86a732e305319657046bfd51c2e201f0d98b84c4e5e542d49bdf6cf5d2` |
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Quickstart
 
-### 1. Install Dependencies, Verify Live `tUSD8` Parity & Run Foundry Suite (39 Unit/Fuzz + 4 Stateful Invariants = 40 Suite Entries)
+### 1. Install Dependencies, Verify Live `tUSD8` Parity & Run Foundry Suite (39 Unit + 2 Fuzz + 1 Invariant Suite [4 Stateful Invariants] = 42 Suite Entries)
 ```bash
 npm install
 npm run check:token
@@ -93,4 +93,3 @@ This runs `scripts/deploy.mjs` -> `scripts/demo.mjs` -> `scripts/verify-contract
 - [JUDGING.md](JUDGING.md) — 1-to-1 map of all 100 rubric points to code, tests, and UI views
 - [VERIFICATION.md](VERIFICATION.md) — Exact compiler settings, ABI surface, and SHA-256 bytecode verification
 - [COMPETITION_INTEL.md](COMPETITION_INTEL.md) — Gate 0 rules, rubric audit, and competitive kill-matrix
-- [JUDGE_HANDOFF_BRIEF.md](JUDGE_HANDOFF_BRIEF.md) — Complete verification evidence & remaining manual launch steps

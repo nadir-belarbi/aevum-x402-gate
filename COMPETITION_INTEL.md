@@ -33,7 +33,7 @@
 | 4 | **Testing & Verification Rigor** | 15 pts | 32+ Foundry unit, fuzz, and stateful invariant tests (`contracts/test/AevumX402Gate.t.sol` + `AevumX402Gate.invariant.t.sol`) + local Anvil Chain `44005` E2E dry-run |
 | 5 | **UX & Judge-First Presentation** | 10 pts | Incognito-ready **Live Audit & X402 Console** (`web/src/App.tsx`), live `viem` Tx Receipt Verifier, one-click Chain `44005` switch, and interactive HTTP 402 flow |
 | 6 | **Architecture & Code Quality** | 10 pts | Clean TypeScript strict build, zero `any` hacks, flat repository structure, `render.yaml` deployment manifest, reproducible `ship:live` pipeline |
-| 7 | **Documentation & Reproducibility** | 5 pts | `README.md` (Mermaid architecture + quickstart), `SECURITY.md`, `JUDGING.md`, `VERIFICATION.md`, `JUDGE_HANDOFF_BRIEF.md` |
+| 7 | **Documentation & Reproducibility** | 5 pts | `README.md` (Mermaid architecture + quickstart), `SECURITY.md`, `JUDGING.md`, `VERIFICATION.md`, `COMPETITION_INTEL.md` |
 
 ---
 
